@@ -607,11 +607,11 @@
     <img src="images/Logo.jpg" alt="DC Episcopal Fellowship">
   </a>
   <ul class="nav-links">
-    <li><a href="#upcoming">Events</a></li>
-    <li><a href="#calendar">Calendar</a></li>
-    <li><a href="#diocese">Diocese</a></li>
-    <li><a href="#past">Past Events</a></li>
-    <li><a href="#subscribe">Subscribe</a></li>
+    <li><a href="#upcoming" data-content="navEvents"></a></li>
+    <li><a href="#calendar" data-content="navCalendar"></a></li>
+    <li><a href="#diocese" data-content="navDiocese"></a></li>
+    <li><a href="#past" data-content="navPast"></a></li>
+    <li><a href="#subscribe" data-content="navSubscribe"></a></li>
   </ul>
   <div class="nav-social">
     <a href="https://www.instagram.com/dc_episcopal_fellowship/" target="_blank" title="Instagram">
@@ -634,57 +634,57 @@
       <!-- slides injected by JS; fallback background set inline -->
     </div>
     <div class="welcome-overlay">
-      <h2>Welcome, Winter 2026</h2>
-      <p>As we enter the seasons of Advent and winter, we celebrate the joy of the season as our world embraces the colder months. Please join us for our winter events, filled with faith, fellowship, and lots of fun!</p>
-      <a class="btn-subscribe" href="#subscribe">Get the Newsletter</a>
+      <h2 data-content="welcomeHeading"></h2>
+      <p data-content="welcomeText"></p>
+      <a class="btn-subscribe" href="#subscribe" data-content="welcomeButton"></a>
     </div>
     <div class="hero-dots" id="hero-dots"></div>
   </section>
 
   <!-- ════ UPCOMING EVENTS ════ -->
   <section id="upcoming">
-    <div class="section-heading">Upcoming Events</div>
+    <div class="section-heading" data-content="upcomingHeading"></div>
     <div class="section-intro">
-      <p>This winter, we have a full calendar of fun events! From holiday gatherings to community meals, we hope you will join us as we come together in this season of patience and community. Find all event info on our <a href="https://www.instagram.com/dc_episcopal_fellowship/" target="_blank">Instagram</a> or <a href="https://partiful.com/u/TdAJl2k33LHLrWpyeNeC" target="_blank">Partiful</a>!</p>
+      <p data-content="upcomingIntro"></p>
     </div>
     <div id="events-upcoming"></div>
   </section>
 
   <!-- ════ CALENDAR ════ -->
   <section id="calendar">
-    <div class="section-heading">Event Calendar</div>
+    <div class="section-heading" data-content="calendarHeading"></div>
     <div class="calendars-wrap" id="calendar-wrap"></div>
     <div class="cal-color-key">
-      <span><i class="key-dot navy"></i>DCEF Event</span>
-      <span><i class="key-dot green"></i>Diocese Event</span>
+      <span><i class="key-dot navy"></i><span data-content="keyDcef"></span></span>
+      <span><i class="key-dot green"></i><span data-content="keyDiocese"></span></span>
     </div>
   </section>
 
   <!-- ════ DIOCESE EVENTS ════ -->
   <section id="diocese">
-    <div class="section-heading">Events Around the Diocese</div>
+    <div class="section-heading" data-content="dioceseHeading"></div>
     <div class="section-intro">
-      <p>We are also partnering with other organizations to spread word of events young adults in the diocese might enjoy. If you have ideas or are hosting something, please <a href="https://forms.gle/epcKDnZ1tQeatfwU9" target="_blank">share them with us</a>!</p>
+      <p data-content="dioceseIntro"></p>
     </div>
     <div class="diocese-grid" id="events-diocese"></div>
   </section>
 
   <!-- ════ PAST EVENTS ════ -->
   <section id="past">
-    <div class="section-heading">Looking Back</div>
-    <div class="section-intro" id="past-intro">
+    <div class="section-heading" data-content="pastHeading"></div>
+    <div class="section-intro" id="past-intro" data-content="pastIntro">
     </div>
     <div class="two-col" id="events-past"></div>
   </section>
 
   <!-- ════ SUBSCRIBE ════ -->
   <section id="subscribe">
-    <h3>Stay Connected</h3>
-    <p>Get our newsletter delivered directly to your inbox — events, recaps, and community news from DC Episcopal Fellowship.</p>
+    <h3 data-content="subscribeHeading"></h3>
+    <p data-content="subscribeText"></p>
     <form class="subscribe-form" id="signup-form" onsubmit="handleSubscribe(event)">
-      <input type="text"  name="name"  placeholder="Your name"          autocomplete="name">
-      <input type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-      <button type="submit" id="signup-btn">Subscribe</button>
+      <input type="text"  name="name"  data-content-placeholder="subscribeNamePlaceholder"  autocomplete="name">
+      <input type="email" name="email" data-content-placeholder="subscribeEmailPlaceholder" autocomplete="email" required>
+      <button type="submit" id="signup-btn" data-content="subscribeButton"></button>
     </form>
     <p id="signup-msg" style="display:none;margin-top:14px;font-family:'League Spartan',Arial,sans-serif;font-size:14px;color:#fff;"></p>
   </section>
@@ -692,12 +692,13 @@
   <!-- ════ FOOTER ════ -->
   <footer class="footer">
     <div class="footer-text">
-      <p>Forwarded this page? Email <a href="mailto:dcepiscopalfellowship@gmail.com">dcepiscopalfellowship@gmail.com</a> to join the list.</p>
+      <p data-content="footerText"></p>
     </div>
   </footer>
 
 </div><!-- /.page -->
 
+<script src="content.js"></script>
 <script>
 /* ═══════════════════════════════════════════════
    UTILITIES
@@ -859,7 +860,7 @@ function renderUpcoming(events) {
     .sort((a,b) => a.dtstart - b.dtstart);
 
   if (!upcoming.length) {
-    wrap.innerHTML = `<div class="state-msg">No upcoming events — check back soon!</div>`;
+    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.upcomingEmpty}</div>`;
     return;
   }
 
@@ -869,7 +870,7 @@ function renderUpcoming(events) {
       ? `<div class="event-img"><img src="${esc(ev.image)}" alt="${esc(ev.summary)}"></div>`
       : '';
     const rsvp = ev.url
-      ? `<a class="btn-rsvp" href="${esc(ev.url)}" target="_blank">RSVP Here</a>`
+      ? `<a class="btn-rsvp" href="${esc(ev.url)}" target="_blank">${SITE_CONTENT.rsvpButton}</a>`
       : '';
     return `
       <div class="event-card${ev.image ? '' : ' no-img'}">
@@ -898,7 +899,7 @@ function renderCalendar(events) {
   );
 
   if (!relevant.length) {
-    wrap.innerHTML = `<div class="state-msg">No upcoming events to display on the calendar.</div>`;
+    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.calendarEmpty}</div>`;
     return;
   }
 
@@ -993,7 +994,7 @@ function renderDiocese(events) {
     .sort((a,b) => a.dtstart - b.dtstart);
 
   if (!diocese.length) {
-    wrap.innerHTML = `<div class="state-msg" style="grid-column:1/-1">No diocese events currently listed.</div>`;
+    wrap.innerHTML = `<div class="state-msg" style="grid-column:1/-1">${SITE_CONTENT.dioceseEmpty}</div>`;
     return;
   }
 
@@ -1003,7 +1004,7 @@ function renderDiocese(events) {
       ? `<img src="${esc(ev.image)}" alt="${esc(ev.summary)}">`
       : '';
     const link = ev.url
-      ? `<a href="${esc(ev.url)}" target="_blank">Learn more</a>`
+      ? `<a href="${esc(ev.url)}" target="_blank">${SITE_CONTENT.learnMore}</a>`
       : '';
     return `<div class="diocese-card">
       ${img}
@@ -1026,7 +1027,7 @@ function renderPast(events) {
     .sort((a,b) => b.dtstart - a.dtstart);  // newest first
 
   if (!past.length) {
-    wrap.innerHTML = `<div class="state-msg">No past events to show yet.</div>`;
+    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.pastEmpty}</div>`;
     return;
   }
 
@@ -1176,9 +1177,7 @@ async function loadEvents() {
 
   // ── If nothing worked at all, show error ──
   if (!renderedText) {
-    showError(`Could not load events. Make sure your Google Calendar is set to <strong>public</strong>
-      (Calendar Settings → Access permissions), or open this page via a local server
-      (e.g. <code>npx serve .</code>) to load <code>events.ics</code>.`);
+    showError(SITE_CONTENT.loadError);
   }
 }
 
@@ -1259,7 +1258,7 @@ async function handleSubscribe(e) {
   const email = form.querySelector('input[type="email"]').value;
   const name  = (form.querySelector('input[type="text"]').value || '').trim();
 
-  btn.textContent = 'Sending…';
+  btn.textContent = SITE_CONTENT.subscribeSending;
   btn.disabled = true;
 
   if (SIGNUP_ENDPOINT) {
@@ -1268,13 +1267,13 @@ async function handleSubscribe(e) {
     const body = new URLSearchParams({ email, name });
     fetch(SIGNUP_ENDPOINT, { method: 'POST', mode: 'no-cors', body });
     form.style.display = 'none';
-    msg.textContent = name ? `Thanks, ${name}! You're on the list.` : `Thanks! You're on the list.`;
+    msg.textContent = name ? SITE_CONTENT.subscribeThanksNamed.replace('{name}', name) : SITE_CONTENT.subscribeThanks;
     msg.style.display = 'block';
   } else {
     // Fallback: mailto until endpoint is configured
     window.location.href =
       `mailto:dcepiscopalfellowship@gmail.com?subject=Newsletter%20Subscribe&body=Please%20add%20${encodeURIComponent(email)}%20to%20the%20mailing%20list.`;
-    btn.textContent = 'Request Sent!';
+    btn.textContent = SITE_CONTENT.subscribeRequestSent;
   }
 }
 
@@ -1282,6 +1281,7 @@ async function handleSubscribe(e) {
    INIT
 ═══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', async () => {
+  applySiteContent();
   const cfg = await loadConfig();
   applyConfig(cfg);
   initHero(cfg);
