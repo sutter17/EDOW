@@ -19,34 +19,48 @@ const SITE_CONTENT = {
   navSubscribe: 'Subscribe',
 
   // Hero / welcome
+  heroEyebrow:      'DC Episcopal Fellowship',
+  heroEventsButton: 'See Upcoming Events',
+  heroNextLabel:    'Next up',
   welcomeHeading: 'Welcome, Winter 2026',
   welcomeText:    'As we enter the seasons of Advent and winter, we celebrate the joy of the season as our world embraces the colder months. Please join us for our winter events, filled with faith, fellowship, and lots of fun!',
   welcomeButton:  'Get the Newsletter',
 
   // Upcoming events
+  upcomingEyebrow: 'Join us',
   upcomingHeading: 'Upcoming Events',
+  nextUpLabel:     'Next up',
   upcomingIntro:   `This winter, we have a full calendar of fun events! From holiday gatherings to community meals, we hope you will join us as we come together in this season of patience and community. Find all event info on our <a href="${INSTAGRAM_URL}" target="_blank">Instagram</a> or <a href="${PARTIFUL_URL}" target="_blank">Partiful</a>!`,
   upcomingEmpty:   'No upcoming events — check back soon!',
   rsvpButton:      'RSVP Here',
+  addToCalendar:   'Add to calendar',
+  readMore:        'Read more',
+  readLess:        'Show less',
 
   // Calendar
-  calendarHeading: 'Event Calendar',
-  calendarEmpty:   'No upcoming events to display on the calendar.',
+  calendarEyebrow:   'At a glance',
+  calendarHeading:   'Event Calendar',
+  calendarShowMonth: 'Show whole month',
+  calendarEmpty:   'No events this month.',
   keyDcef:         'DCEF Event',
   keyDiocese:      'Diocese Event',
 
   // Diocese
+  dioceseEyebrow: 'Around the diocese',
   dioceseHeading: 'Events Around the Diocese',
   dioceseIntro:   `We are also partnering with other organizations to spread word of events young adults in the diocese might enjoy. If you have ideas or are hosting something, please <a href="${SHARE_FORM_URL}" target="_blank">share them with us</a>!`,
   dioceseEmpty:   'No diocese events currently listed.',
   learnMore:      'Learn more',
 
   // Past events
-  pastHeading: 'Looking Back',
+  pastEyebrow:  'Memories',
+  pastHeading:  'Looking Back',
+  pastShowMore: 'Show more',
   pastIntro:   '',
   pastEmpty:   'No past events to show yet.',
 
   // Subscribe
+  subscribeEyebrow:     'Newsletter',
   subscribeHeading:     'Stay Connected',
   subscribeText:        'Get our newsletter delivered directly to your inbox — events, recaps, and community news from DC Episcopal Fellowship.',
   subscribeNamePlaceholder:  'Your name',
@@ -58,6 +72,7 @@ const SITE_CONTENT = {
   subscribeThanks:      'Thanks! You\'re on the list.',
 
   // Footer
+  footerTagline: 'Faith · Fellowship · Fun',
   footerText: `Forwarded this page? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> to join the list.`,
 
   // Errors
