@@ -907,7 +907,7 @@ function renderUpcoming(events) {
     .filter(e => e.dtstart >= today && e.categories.includes('UPCOMING'))
     .sort((a,b) => a.dtstart - b.dtstart);
 
-  const first = upcoming.find(e => !hasEnded(e)) || upcoming[0];
+  const first = upcoming.find(e => !hasEnded(e));
   renderHeroNext(first);
 
   if (!upcoming.length) {
@@ -917,7 +917,7 @@ function renderUpcoming(events) {
   }
 
   const rest = upcoming.filter(e => e !== first);
-  featuredWrap.innerHTML = eventCard(first, { featured: true });
+  featuredWrap.innerHTML = first ? eventCard(first, { featured: true }) : '';
   wrap.innerHTML = rest.map(ev => eventCard(ev)).join('');
   wireReadMore(featuredWrap);
   wireReadMore(wrap);
