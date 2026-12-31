@@ -891,13 +891,19 @@ function wireReadMore(root) {
 /* ═══════════════════════════════════════════════
    RENDER — UPCOMING EVENTS
 ═══════════════════════════════════════════════ */
+function hasEnded(ev) {
+  if (!ev.hasTime) return false;
+  const end = ev.dtend && ev.dtend > ev.dtstart ? ev.dtend : new Date(ev.dtstart.getTime() + 2 * 3600e3);
+  return end < new Date();
+}
+
 function renderUpcoming(events) {
   const featuredWrap = document.getElementById('events-featured');
   const wrap  = document.getElementById('events-upcoming');
   const today = startOfToday();
 
   const upcoming = events
-    .filter(e => e.dtstart >= today && e.categories.includes('UPCOMING'))
+    .filter(e => e.dtstart >= today && e.categories.includes('UPCOMING') && !hasEnded(e))
     .sort((a,b) => a.dtstart - b.dtstart);
 
   renderHeroNext(upcoming[0]);
