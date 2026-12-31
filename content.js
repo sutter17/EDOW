@@ -9,7 +9,7 @@ const SHARE_FORM_URL = 'https://forms.gle/epcKDnZ1tQeatfwU9';
 const CONTACT_EMAIL = 'dcepiscopalfellowship@gmail.com';
 
 const SITE_CONTENT = {
-  pageTitle: 'DC Episcopal Fellowship — Spring 2026',
+  pageTitle: 'DC Episcopal Fellowship — Winter 2027',
 
   // Navigation
   navEvents:    'Events',
@@ -22,15 +22,15 @@ const SITE_CONTENT = {
   heroEyebrow:      'DC Episcopal Fellowship',
   heroEventsButton: 'See Upcoming Events',
   heroNextLabel:    'Next up',
-  welcomeHeading: 'Welcome, Winter 2026',
-  welcomeText:    'As we enter the seasons of Advent and winter, we celebrate the joy of the season as our world embraces the colder months. Please join us for our winter events, filled with faith, fellowship, and lots of fun!',
+  welcomeHeading: 'Welcome, Winter 2027',
+  welcomeText:    'As the new year begins, we celebrate Epiphany and the light of Christ shining in the darkest months. Come warm up with us this winter for worship, fellowship, and lots of fun!',
   welcomeButton:  'Get the Newsletter',
 
   // Upcoming events
   upcomingEyebrow: 'Join us',
   upcomingHeading: 'Upcoming Events',
   nextUpLabel:     'Next up',
-  upcomingIntro:   `This winter, we have a full calendar of fun events! From holiday gatherings to community meals, we hope you will join us as we come together in this season of patience and community. Find all event info on our <a href="${INSTAGRAM_URL}" target="_blank">Instagram</a> or <a href="${PARTIFUL_URL}" target="_blank">Partiful</a>!`,
+  upcomingIntro:   `We are starting 2027 with Epiphany Evensong, Lessons and Carols, and plenty of social time. We hope you will join us as we gather through the winter months. Find all event info on our <a href="${INSTAGRAM_URL}" target="_blank">Instagram</a> or <a href="${PARTIFUL_URL}" target="_blank">Partiful</a>!`,
   upcomingEmpty:   'No upcoming events — check back soon!',
   rsvpButton:      'RSVP Here',
   addToCalendar:   'Add to calendar',
