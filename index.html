@@ -430,7 +430,6 @@
       .past-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
       .past-card .ev-body { padding: 12px 14px 14px; }
       .past-card .ev-title { font-size: 16px; }
-      .past-card .ev-desc { display: none; }
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-bottom { justify-content: center; text-align: center; }
     }
@@ -1087,14 +1086,15 @@ function renderPast(events) {
       <div class="ev-body">
         <div class="past-date">${esc(label)}</div>
         <h3 class="ev-title">${esc(ev.summary || '')}</h3>
-        ${ev.description ? `<p class="ev-desc">${linkify(ev.description)}</p>` : ''}
+        ${ev.description ? `<p class="ev-desc">${linkify(ev.description)}</p><button type="button" class="read-more" hidden>${t('readMore', CONTENT_DEFAULTS.readMore)}</button>` : ''}
       </div>
     </article>`;
   }).join('');
 
+  wireReadMore(wrap);
   more.hidden = past.length <= PAST_PAGE;
   document.getElementById('past-more-btn').onclick = () => {
-    wrap.querySelectorAll('.past-card[hidden]').forEach(c => c.hidden = false);
+    wrap.querySelectorAll('.past-card[hidden]').forEach(c => { c.hidden = false; wireReadMore(c); });
     more.hidden = true;
   };
 }
