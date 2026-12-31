@@ -1011,6 +1011,7 @@ function drawCalendar() {
       calState.selectedDay = calState.selectedDay === d ? null : d;
       calState.touched = true;
       drawCalendar();
+      gridEl.querySelector(`button[data-day="${d}"]`)?.focus();
     };
   });
 
