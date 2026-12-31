@@ -3,700 +3,607 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC Episcopal Fellowship — Spring 2026</title>
+  <title>DC Episcopal Fellowship</title>
+  <meta name="description" content="DC Episcopal Fellowship — faith, fellowship, and fun for young adults in the Episcopal Diocese of Washington.">
+  <meta name="theme-color" content="#5b558a">
+  <meta property="og:title" content="DC Episcopal Fellowship">
+  <meta property="og:description" content="Faith, fellowship, and fun for young adults in the Episcopal Diocese of Washington.">
+  <meta property="og:image" content="images/Logo.jpg">
   <link rel="icon" href="images/Logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:    #5b558a;
-      --blue:    #1a62ff;
-      --cream:   #faf3eb;
-      --sand:    #e9ddcd;
-      --brown:   #47342b;
-      --page:    #f0f1f5;
-      --border:  #ddd0be;
-      --diocese: #5a8a5a;
+      --navy:     #5b558a;
+      --navy-dk:  #3d3866;
+      --navy-xdk: #262241;
+      --blue:     #1a62ff;
+      --sky:      #7aa7dc;
+      --cream:    #faf6f0;
+      --sand:     #efe5d6;
+      --brown:    #47342b;
+      --ink:      #26213a;
+      --muted:    #6a6479;
+      --page:     #faf6f0;
+      --card:     #ffffff;
+      --border:   #e7ddcf;
+      --diocese:  #4f7f52;
+      --radius:   14px;
+      --shadow:   0 1px 2px rgba(38,33,58,.06), 0 8px 24px rgba(38,33,58,.07);
+      --shadow-lg:0 2px 4px rgba(38,33,58,.06), 0 18px 40px rgba(38,33,58,.12);
+      --heading:  'League Spartan', Arial, sans-serif;
+      --body:     'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --wrap:     1120px;
     }
 
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
-      background-color: var(--page);
-      font-family: Verdana, Geneva, sans-serif;
-      color: #000;
+      background: var(--page);
+      font-family: var(--body);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+    img { max-width: 100%; display: block; }
+    a { color: var(--navy); }
+    a:hover { color: var(--navy-dk); }
+    :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--heading); font-size: 14px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 13px 22px 11px; border-radius: 999px; border: 2px solid transparent;
+      text-decoration: none; cursor: pointer; line-height: 1;
+      transition: background-color .15s, color .15s, border-color .15s, transform .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 16px; height: 16px; margin-top: -2px; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-dk); color: #fff; }
+    .btn-light { background: #fff; color: var(--navy-dk); }
+    .btn-light:hover { background: var(--sand); color: var(--navy-dk); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); color: #fff; border-color: #fff; }
+    .btn-outline { background: transparent; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--navy); color: var(--navy-dk); }
+    .btn-sm { font-size: 12px; padding: 10px 16px 8px; }
 
     /* ════════════════════════════
        NAV
     ════════════════════════════ */
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      height: 60px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.2);
-      gap: 12px;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(91,85,138,.96);
+      backdrop-filter: saturate(140%) blur(8px);
+      -webkit-backdrop-filter: saturate(140%) blur(8px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.08), 0 4px 16px rgba(0,0,0,.12);
     }
-    .nav-logo {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      text-decoration: none !important;
-    }
-    .nav-logo img {
-      height: 38px;
-      width: auto;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      gap: 4px;
-      list-style: none;
-      flex: 1;
-      justify-content: center;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .nav-logo img { height: 40px; width: auto; }
+    .nav-links { display: flex; gap: 2px; list-style: none; }
     .nav-links a {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(255,255,255,.8);
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 3px;
+      font-family: var(--heading); font-size: 15px; font-weight: 600;
+      color: rgba(255,255,255,.82); text-decoration: none;
+      padding: 9px 12px 7px; border-radius: 8px;
       transition: background-color .15s, color .15s;
-      white-space: nowrap;
     }
-    .nav-links a:hover {
-      background-color: rgba(255,255,255,.15);
-      color: #fff;
-      text-decoration: none;
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,.14); color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 6px; }
+    .social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      color: rgba(255,255,255,.85); transition: background-color .15s, color .15s;
     }
-    .nav-social {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .social a:hover { background: rgba(255,255,255,.14); color: #fff; }
+    .social svg { width: 20px; height: 20px; }
+    .social img { width: 18px; height: 20px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; }
+    .social { display: flex; gap: 2px; }
+    .nav-toggle {
+      display: none; background: none; border: 0; color: #fff; cursor: pointer;
+      width: 42px; height: 42px; border-radius: 8px;
     }
-    .nav-social a {
-      display: flex;
-      align-items: center;
-      text-decoration: none !important;
-      opacity: .75;
-      transition: opacity .15s;
-    }
-    .nav-social a:hover { opacity: 1; }
-    .nav-social img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-      display: block;
-    }
+    .nav-toggle svg { width: 26px; height: 26px; margin: auto; }
+    .nav-toggle:hover { background: rgba(255,255,255,.14); }
 
     /* ════════════════════════════
-       PAGE WRAPPER
+       HERO
     ════════════════════════════ */
-    .page {
-      max-width: 860px;
-      margin: 32px auto;
-      background-color: var(--cream);
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,.10);
-    }
-
-    /* ════════════════════════════
-       HERO SLIDESHOW
-    ════════════════════════════ */
-    #welcome { position: relative; }
-
     .hero {
-      position: relative;
-      height: 380px;
-      overflow: hidden;
-      background-color: #1a2a4a;
+      position: relative; overflow: hidden;
+      min-height: clamp(440px, 72vh, 640px);
+      display: flex; align-items: flex-end;
+      background: var(--navy-xdk);
+      color: #fff;
     }
     .hero-slide {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 1.2s ease;
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transform: scale(1.04);
+      transition: opacity 1.4s ease, transform 8s ease;
     }
-    .hero-slide.active { opacity: 1; }
-
-    .welcome-overlay {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      background: linear-gradient(to top, rgba(0,10,40,.82) 0%, transparent 100%);
-      padding: 48px 40px 32px;
-      z-index: 2;
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to top, rgba(22,18,44,.92) 0%, rgba(22,18,44,.55) 45%, rgba(22,18,44,.15) 100%),
+        linear-gradient(to right, rgba(22,18,44,.55), transparent 70%);
     }
-    .welcome-overlay h2 {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 30px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      line-height: 1.15;
-    }
-    .welcome-overlay p {
-      font-size: 14px;
-      color: rgba(255,255,255,.9);
-      line-height: 1.7;
-      max-width: 560px;
-      margin-bottom: 20px;
-    }
-    .btn-subscribe {
+    .hero-content { position: relative; z-index: 2; width: 100%; padding-top: 120px; padding-bottom: 64px; }
+    .eyebrow {
       display: inline-block;
-      background-color: #fff;
-      color: var(--navy) !important;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 11px 26px;
-      border-radius: 3px;
-      text-decoration: none !important;
+      font-family: var(--heading); font-size: 13px; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--heading); font-weight: 800;
+      font-size: clamp(36px, 6vw, 64px); line-height: 1.02;
+      letter-spacing: -.01em; margin-bottom: 18px; max-width: 760px;
+    }
+    .hero p { font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.88); max-width: 600px; margin-bottom: 28px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-next {
+      margin-top: 36px; display: inline-flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 10px 18px 10px 10px; border-radius: 999px;
+      color: #fff; text-decoration: none; font-size: 14px; max-width: 100%;
       transition: background-color .15s;
     }
-    .btn-subscribe:hover { background-color: var(--sand); }
-
-    /* Slideshow dots */
-    .hero-dots {
-      position: absolute;
-      bottom: 12px;
-      right: 16px;
-      z-index: 3;
-      display: flex;
-      gap: 6px;
+    .hero-next:hover { background: rgba(255,255,255,.18); color: #fff; }
+    .hero-next[hidden] { display: none; }
+    .hero-next .mini-date {
+      flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+      background: #fff; color: var(--navy-dk);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: var(--heading); line-height: 1;
     }
+    .hero-next .mini-date small { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-next .mini-date b { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .hero-next span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-next em { font-style: normal; opacity: .7; margin-right: 6px; }
+    .hero-dots { position: absolute; z-index: 3; right: 24px; bottom: 24px; display: flex; gap: 8px; }
     .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.45);
-      cursor: pointer;
-      transition: background .2s;
-      border: none;
-      padding: 0;
+      width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      background: rgba(255,255,255,.45); transition: background .2s, width .2s;
     }
-    .hero-dot.active { background: #fff; }
+    .hero-dot.active { background: #fff; width: 22px; border-radius: 6px; }
 
     /* ════════════════════════════
-       SECTION HEADINGS
+       SECTIONS
     ════════════════════════════ */
-    .section-heading {
-      background-color: var(--sand);
-      padding: 16px 36px;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 0.03em;
+    section.block { padding: 80px 0; }
+    section.block.alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section-head h2 {
+      font-family: var(--heading); font-weight: 800;
+      font-size: clamp(28px, 3.6vw, 40px); line-height: 1.05; color: var(--navy-dk);
     }
-    .section-intro {
-      padding: 22px 36px 18px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--brown);
-      background-color: var(--cream);
-    }
+    .section-head .eyebrow { color: var(--navy); margin-bottom: 8px; }
+    .section-intro { color: var(--muted); font-size: 16px; max-width: 620px; margin-top: 10px; }
+    .section-intro a { font-weight: 600; }
+    .section-intro:empty { display: none; }
 
     /* ════════════════════════════
-       UPCOMING EVENT CARDS
+       EVENT CARDS
     ════════════════════════════ */
-    .event-card {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      background-color: var(--cream);
-      border-top: 1px solid var(--border);
+    .ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .ev-card {
+      background: var(--card); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+      scroll-margin-top: 90px;
     }
-    .event-card.no-img { grid-template-columns: 1fr; }
-    .event-card .event-img { overflow: hidden; }
-    .event-card .event-img img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .ev-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .ev-card.flash { animation: flash 1.6s ease; }
+    @keyframes flash { 0%,100% { box-shadow: var(--shadow); } 30% { box-shadow: 0 0 0 4px var(--sky), var(--shadow-lg); } }
+    .ev-media { position: relative; aspect-ratio: 16 / 10; background: var(--sand); overflow: hidden; }
+    .ev-media::before {
+      content: ''; position: absolute; inset: -20px;
+      background-image: var(--img); background-size: cover; background-position: center;
+      filter: blur(18px) saturate(1.1); opacity: .9;
     }
-    .event-card .event-info { padding: 22px 28px 22px 24px; }
-    .event-card.no-img .event-info { padding: 22px 36px; }
+    .ev-media img { position: relative; width: 100%; height: 100%; object-fit: contain; transition: transform .5s ease; }
+    .ev-card:hover .ev-media img { transform: scale(1.03); }
+    .ev-media.placeholder {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(122,167,220,.45), transparent 55%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-xdk) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ev-media.placeholder::after {
+      content: attr(data-initial);
+      font-family: var(--heading); font-weight: 800; font-size: 72px;
+      color: rgba(255,255,255,.16); line-height: 1;
+    }
+    .date-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 1;
+      background: #fff; color: var(--ink); border-radius: 12px;
+      width: 58px; padding: 8px 0 6px; text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      font-family: var(--heading); line-height: 1;
+    }
+    .date-badge small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+    .date-badge b { display: block; font-size: 26px; font-weight: 800; margin-top: 3px; }
+    .tag {
+      position: absolute; top: 14px; right: 14px; z-index: 1;
+      font-family: var(--heading); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 10px 4px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--navy-dk);
+    }
+    .ev-card.diocese .tag { background: var(--diocese); color: #fff; }
+    .ev-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .ev-title { font-family: var(--heading); font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    .ev-meta { list-style: none; display: grid; gap: 6px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+    .ev-meta li { display: flex; gap: 8px; align-items: flex-start; }
+    .ev-meta svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; color: var(--navy); }
+    .ev-meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+    .ev-meta a:hover { color: var(--navy-dk); text-decoration-color: currentColor; }
+    .ev-desc {
+      font-size: 15px; color: #4a4458; white-space: pre-line;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ev-desc.open { -webkit-line-clamp: unset; display: block; }
+    .ev-desc a { word-break: break-all; }
+    .read-more {
+      align-self: flex-start; margin-top: 6px; background: none; border: 0; padding: 0; cursor: pointer;
+      font: 600 14px var(--body); color: var(--navy); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .read-more[hidden] { display: none; }
+    .ev-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 18px; }
 
-    .event-title {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-      line-height: 1.25;
+    /* Featured (next up) card */
+    .ev-card.featured { flex-direction: row; margin-bottom: 24px; }
+    .ev-card.featured .ev-media { flex: 0 0 52%; aspect-ratio: auto; min-height: 360px; }
+    .ev-card.featured .ev-body { padding: 36px 40px; justify-content: center; }
+    .ev-card.featured .ev-title { font-size: clamp(26px, 3vw, 34px); }
+    .ev-card.featured .ev-desc { font-size: 16px; -webkit-line-clamp: 6; }
+    .ev-card.featured .ev-desc.open { -webkit-line-clamp: unset; }
+    .ev-card.featured .next-label { color: var(--navy); margin-bottom: 10px; }
+    .ev-card.featured .ev-actions { margin-top: 0; padding-top: 24px; }
+
+    /* Skeletons / empty states */
+    .skeleton .ev-media, .skeleton .sk-line {
+      background: linear-gradient(90deg, #eee6da 0%, #f6f0e7 50%, #eee6da 100%);
+      background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
     }
-    .event-meta {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brown);
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
+    .sk-line { height: 14px; border-radius: 6px; margin-bottom: 10px; }
+    .sk-line.lg { height: 22px; width: 70%; margin-bottom: 16px; }
+    .sk-line.sm { width: 45%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .state-msg {
+      grid-column: 1 / -1;
+      background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 36px 24px; text-align: center; color: var(--muted); font-size: 15px;
     }
-    .event-desc {
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--brown);
-      margin-bottom: 16px;
-    }
-    .event-desc em { font-style: italic; }
-    .btn-rsvp {
-      display: inline-block;
-      background-color: var(--navy);
-      color: #fff !important;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 9px 20px;
-      border-radius: 3px;
-      text-decoration: none !important;
-      transition: background-color .15s;
-    }
-    .btn-rsvp:hover { background-color: var(--blue); }
+    .state-msg code { font-family: ui-monospace, monospace; background: var(--sand); padding: 2px 6px; border-radius: 4px; }
 
     /* ════════════════════════════
        CALENDAR
     ════════════════════════════ */
-    .calendars-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      padding: 24px 36px 32px;
-      background-color: var(--cream);
+    .cal-layout { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 32px; align-items: start; }
+    .cal-card { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cal-month-title { font-family: var(--heading); font-size: 20px; font-weight: 800; color: var(--navy-dk); }
+    .cal-nav { display: flex; gap: 6px; }
+    .cal-nav button {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
+      color: var(--navy-dk); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background-color .15s, border-color .15s;
     }
-    .cal-month-title {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
+    .cal-nav button:hover { border-color: var(--navy); }
+    .cal-nav svg { width: 18px; height: 18px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .cal-day-name {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--brown);
-      text-align: center;
-      padding: 4px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--heading); font-size: 12px; font-weight: 700; color: var(--muted);
+      text-align: center; padding: 6px 0; text-transform: uppercase; letter-spacing: .06em;
     }
     .cal-day {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--brown);
-      border-radius: 50%;
+      position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-family: var(--heading); font-size: 15px; font-weight: 600; color: var(--ink);
+      border-radius: 50%; border: 0; background: none;
     }
-    .cal-day.today { background-color: var(--sand); color: var(--navy); }
-    .cal-day.has-event {
-      background-color: var(--navy);
-      color: #fff;
-      cursor: default;
-      font-weight: 800;
-    }
-    .cal-day.has-event:hover { background-color: var(--blue); }
-    .cal-day.has-event.diocese {
-      background-color: var(--diocese);
-    }
-    .cal-day.has-event.diocese:hover { filter: brightness(1.15); }
-    .cal-color-key {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      padding: 0 36px 20px;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brown);
-      letter-spacing: 0.03em;
-    }
-    .cal-color-key span { display: flex; align-items: center; gap: 6px; }
-    .key-dot {
-      display: inline-block;
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .key-dot.navy  { background-color: var(--navy); }
-    .key-dot.green { background-color: var(--diocese); }
+    .cal-day.muted { color: #bbb2a5; }
+    .cal-day.today { box-shadow: inset 0 0 0 2px var(--navy); }
+    button.cal-day { cursor: pointer; background: var(--navy); color: #fff; font-weight: 800; transition: transform .12s, background-color .12s; }
+    button.cal-day:hover { transform: scale(1.08); background: var(--navy-dk); }
+    button.cal-day.diocese { background: var(--diocese); }
+    button.cal-day.past { opacity: .45; }
+    button.cal-day.selected { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--sky); }
+    .cal-key { display: flex; gap: 18px; justify-content: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+    .cal-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .key-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .key-dot.navy { background: var(--navy); }
+    .key-dot.green { background: var(--diocese); }
 
-    .cal-legend {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .agenda-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .agenda-head h3 { font-family: var(--heading); font-size: 20px; font-weight: 700; color: var(--navy-dk); }
+    .agenda-head button { background: none; border: 0; font: 600 14px var(--body); color: var(--navy); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .agenda-head button[hidden] { display: none; }
+    .agenda { list-style: none; display: grid; gap: 10px; }
+    .agenda-item {
+      display: grid; grid-template-columns: 58px 1fr; gap: 16px; align-items: center;
+      padding: 12px 14px; border-radius: 12px; background: var(--cream); border: 1px solid var(--border);
+      text-decoration: none; color: inherit; transition: border-color .15s, background-color .15s;
     }
-    .cal-legend-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--brown);
-      line-height: 1.4;
+    a.agenda-item:hover { border-color: var(--navy); background: #fff; color: inherit; }
+    .agenda-item.is-past { opacity: .6; }
+    .agenda-date {
+      text-align: center; font-family: var(--heading); line-height: 1;
+      border-right: 1px solid var(--border); padding-right: 12px;
     }
-    .cal-legend-dot {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      background-color: var(--navy);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 1px;
-    }
-    .cal-legend-dot.diocese { background-color: var(--diocese); }
-
-    /* ════════════════════════════
-       DIOCESE EVENTS
-    ════════════════════════════ */
-    .diocese-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--cream);
-      border-top: 1px solid var(--border);
-    }
-    .diocese-card { padding: 18px 22px 22px; }
-    .diocese-card + .diocese-card { border-left: 1px solid var(--border); }
-    .diocese-card img {
-      display: block;
-      width: 100%;
-      max-height: 240px;
-      object-fit: contain;
-      object-position: top;
-      border-radius: 3px;
-      margin-bottom: 12px;
-      background-color: var(--cream);
-    }
-    .diocese-card .event-title { font-size: 14px; }
-    .card-body {
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--brown);
-      margin-top: 8px;
-    }
+    .agenda-date small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+    .agenda-date b { display: block; font-size: 24px; font-weight: 800; margin-top: 3px; }
+    .agenda-item.diocese .agenda-date small { color: var(--diocese); }
+    .agenda-title { font-family: var(--heading); font-weight: 700; font-size: 17px; line-height: 1.2; }
+    .agenda-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .agenda-empty { color: var(--muted); font-size: 15px; padding: 18px; background: var(--cream); border-radius: 12px; border: 1px dashed var(--border); }
 
     /* ════════════════════════════
        PAST EVENTS
     ════════════════════════════ */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--cream);
-    }
-    .two-col .card { padding: 20px 22px 24px; }
-    .two-col .card + .card { border-left: 1px solid var(--border); }
-    .two-col .card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
-      border-radius: 3px;
-      margin-bottom: 14px;
-    }
-    .card-date {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    /* ════════════════════════════
-       EMPTY / LOADING STATES
-    ════════════════════════════ */
-    .state-msg {
-      padding: 32px 36px;
-      font-size: 13px;
-      color: var(--brown);
-      text-align: center;
-      background-color: var(--cream);
-      border-top: 1px solid var(--border);
-    }
-    .state-msg code {
-      font-family: monospace;
-      background: var(--sand);
-      padding: 2px 6px;
-      border-radius: 3px;
-    }
+    .past-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+    .past-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .past-card .ev-media { aspect-ratio: 4 / 3; }
+    .past-card .ev-media.placeholder::after { font-size: 56px; }
+    .past-card .ev-body { padding: 16px 18px 18px; }
+    .past-date { font-family: var(--heading); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+    .past-card .ev-title { font-size: 18px; margin-bottom: 6px; }
+    .past-card .ev-desc { font-size: 14px; -webkit-line-clamp: 3; }
+    .past-card[hidden] { display: none; }
+    .past-more { display: flex; justify-content: center; margin-top: 28px; }
+    .past-more[hidden] { display: none; }
 
     /* ════════════════════════════
        SUBSCRIBE
     ════════════════════════════ */
-    #subscribe {
-      background-color: var(--navy);
-      padding: 36px 40px;
-      text-align: center;
+    .subscribe {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(122,167,220,.35), transparent 45%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-xdk) 100%);
+      color: #fff; border-radius: 24px; padding: 56px 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
     }
-    #subscribe h3 {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-    #subscribe p {
-      font-size: 13px;
-      color: rgba(255,255,255,.85);
-      line-height: 1.7;
-      margin-bottom: 22px;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .subscribe-form {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .subscribe h2 { font-family: var(--heading); font-weight: 800; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05; margin-bottom: 12px; }
+    .subscribe p { color: rgba(255,255,255,.85); font-size: 16px; }
+    .subscribe .eyebrow { color: var(--sky); }
+    .subscribe-form { display: grid; gap: 12px; }
     .subscribe-form input {
-      flex: 1 1 180px;
-      max-width: 260px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-family: Verdana, Geneva, sans-serif;
-      border: 2px solid rgba(255,255,255,.3);
-      border-radius: 3px;
-      background-color: rgba(255,255,255,.12);
-      color: #fff;
-      outline: none;
-      transition: border-color .15s;
+      width: 100%; padding: 15px 18px; font: 15px var(--body);
+      border: 1px solid rgba(255,255,255,.25); border-radius: 12px;
+      background: rgba(255,255,255,.1); color: #fff; outline: none;
+      transition: border-color .15s, background-color .15s;
     }
-    .subscribe-form input::placeholder { color: rgba(255,255,255,.5); }
-    .subscribe-form input:focus { border-color: rgba(255,255,255,.7); outline: none; }
-    .subscribe-form button {
-      padding: 11px 26px;
-      background-color: #fff;
-      color: var(--navy);
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border: none;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: background-color .15s;
+    .subscribe-form input::placeholder { color: rgba(255,255,255,.6); }
+    .subscribe-form input:focus { border-color: #fff; background: rgba(255,255,255,.16); }
+    .subscribe-form .btn { padding-top: 16px; padding-bottom: 14px; }
+    .subscribe-form .btn:disabled { opacity: .7; cursor: wait; transform: none; }
+    .signup-msg {
+      display: none; font-family: var(--heading); font-size: 20px; font-weight: 700;
+      background: rgba(255,255,255,.12); border-radius: 12px; padding: 22px; text-align: center;
     }
-    .subscribe-form button:hover { background-color: var(--sand); }
 
     /* ════════════════════════════
        FOOTER
     ════════════════════════════ */
-    .footer {
-      background-color: var(--navy);
-      padding: 28px 36px 24px;
-      text-align: center;
-    }
-    .footer-text {
-      font-family: 'League Spartan', Arial, sans-serif;
-      font-size: 13px;
-      color: rgba(255,255,255,.75);
-      line-height: 1.7;
-    }
-    .footer-text a { color: #fff; text-decoration: underline; }
+    .footer { background: var(--navy-xdk); color: rgba(255,255,255,.75); padding: 48px 0 36px; margin-top: 80px; font-size: 14px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .footer-logo img { height: 52px; width: auto; border-radius: 6px; }
+    .footer a { color: #fff; }
+    .footer-text { max-width: 520px; }
+    .footer-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(255,255,255,.5); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
     /* ════════════════════════════
        RESPONSIVE
     ════════════════════════════ */
-    @media (max-width: 640px) {
-      .page { margin: 0; border-radius: 0; }
-
-      /* Nav */
-      .nav { padding: 0 12px; height: auto; min-height: 52px; flex-wrap: wrap; gap: 0; justify-content: center; }
-      .nav-logo { order: 0; padding: 8px 0 4px; }
-      .nav-logo img { height: 32px; }
-      .nav-social { display: none; }
+    @media (max-width: 900px) {
+      .ev-card.featured { flex-direction: column; }
+      .ev-card.featured .ev-media { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+      .ev-card.featured .ev-body { padding: 24px; }
+      .cal-layout { grid-template-columns: 1fr; }
+      .subscribe { grid-template-columns: 1fr; padding: 40px 28px; gap: 24px; }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle { display: flex; }
       .nav-links {
-        flex: 0 0 100%;
-        order: 1;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 4px 0 8px;
-        gap: 2px;
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 8px 16px 16px;
+        background: var(--navy); box-shadow: 0 12px 24px rgba(0,0,0,.2);
+        max-height: calc(100vh - 64px); overflow-y: auto;
+        display: none;
       }
-      .nav-links a { font-size: 11px; padding: 5px 8px; white-space: nowrap; }
-
-      /* Hero */
-      .hero { height: 240px; }
-      .welcome-overlay { padding: 28px 16px 20px; text-align: center; }
-      .welcome-overlay h2 { font-size: 20px; }
-      .welcome-overlay p { font-size: 13px; margin-bottom: 14px; }
-
-      /* Sections */
-      .section-heading { padding: 14px 16px; font-size: 16px; text-align: center; }
-      .section-intro { padding: 16px 16px 14px; text-align: center; }
-
-      /* Upcoming event cards */
-      .event-card { grid-template-columns: 1fr; }
-      .event-card .event-img { height: 180px; }
-      .event-card .event-info { padding: 16px; text-align: center; }
-      .event-card.no-img .event-info { padding: 16px; text-align: center; }
-      .event-meta { text-align: center; }
-      .btn-rsvp { display: block; text-align: center; }
-
-      /* Calendar */
-      .calendars-wrap { padding: 16px 16px 24px; }
-      .cal-color-key { padding: 0 16px 16px; justify-content: center; }
-      .cal-legend-item { justify-content: center; }
-
-      /* Diocese & past event cards */
-      .two-col, .diocese-grid { grid-template-columns: 1fr; }
-      .two-col .card { padding: 16px; text-align: center; }
-      .diocese-card { text-align: center; }
-      .two-col .card + .card,
-      .diocese-card + .diocese-card { border-left: none; border-top: 1px solid var(--border); }
-
-      /* Subscribe & footer */
-      #subscribe { padding: 28px 16px; }
-      .footer { padding: 24px 16px; }
+      .nav.open .nav-links { display: flex; }
+      .nav-links a { display: block; padding: 14px 12px 12px; font-size: 17px; }
+      .hero-content { padding-bottom: 48px; }
+      .hero-ctas .btn { flex: 1 1 auto; }
+      .hero-dots { right: 50%; transform: translateX(50%); bottom: 14px; }
+      section.block { padding: 56px 0; }
+      .wrap { padding: 0 18px; }
+      .ev-grid { grid-template-columns: 1fr; }
+      .past-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .past-card .ev-body { padding: 12px 14px 14px; }
+      .past-card .ev-title { font-size: 16px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
 
 <!-- ── Navigation ── -->
-<nav class="nav">
-  <a class="nav-logo" href="#welcome">
-    <img src="images/Logo.jpg" alt="DC Episcopal Fellowship">
-  </a>
-  <ul class="nav-links">
-    <li><a href="#upcoming" data-content="navEvents"></a></li>
-    <li><a href="#calendar" data-content="navCalendar"></a></li>
-    <li><a href="#diocese" data-content="navDiocese"></a></li>
-    <li><a href="#past" data-content="navPast"></a></li>
-    <li><a href="#subscribe" data-content="navSubscribe"></a></li>
-  </ul>
-  <div class="nav-social">
-    <a href="https://www.instagram.com/dc_episcopal_fellowship/" target="_blank" title="Instagram">
-      <img src="images/icon-instagram.png" alt="Instagram">
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#welcome" aria-label="DC Episcopal Fellowship — home">
+      <img src="images/Logo.jpg" alt="DC Episcopal Fellowship">
     </a>
-    <a href="https://partiful.com/u/TdAJl2k33LHLrWpyeNeC" target="_blank" title="Partiful">
-      <img src="images/icon-partiful.png" alt="Partiful">
-    </a>
-    <a href="https://wa.me/" target="_blank" title="WhatsApp">
-      <img src="images/icon-whatsapp.png" alt="WhatsApp">
-    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#upcoming" data-content="navEvents"></a></li>
+      <li><a href="#calendar" data-content="navCalendar"></a></li>
+      <li><a href="#diocese" data-content="navDiocese"></a></li>
+      <li><a href="#past" data-content="navPast"></a></li>
+      <li><a href="#subscribe" data-content="navSubscribe"></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="social" id="nav-social"></div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
-<div class="page">
-
+<main>
   <!-- ════ HERO / WELCOME ════ -->
-  <section id="welcome">
-    <div class="hero" id="hero">
-      <!-- slides injected by JS; fallback background set inline -->
-    </div>
-    <div class="welcome-overlay">
-      <h2 data-content="welcomeHeading"></h2>
+  <section class="hero" id="welcome">
+    <div id="hero"></div>
+    <div class="wrap hero-content">
+      <span class="eyebrow" data-content="heroEyebrow"></span>
+      <h1 data-content="welcomeHeading"></h1>
       <p data-content="welcomeText"></p>
-      <a class="btn-subscribe" href="#subscribe" data-content="welcomeButton"></a>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#upcoming" data-content="heroEventsButton"></a>
+        <a class="btn btn-ghost" href="#subscribe" data-content="welcomeButton"></a>
+      </div>
+      <a class="hero-next" id="hero-next" href="#upcoming" hidden></a>
     </div>
     <div class="hero-dots" id="hero-dots"></div>
   </section>
 
   <!-- ════ UPCOMING EVENTS ════ -->
-  <section id="upcoming">
-    <div class="section-heading" data-content="upcomingHeading"></div>
-    <div class="section-intro">
-      <p data-content="upcomingIntro"></p>
+  <section class="block" id="upcoming">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-content="upcomingEyebrow"></span>
+          <h2 data-content="upcomingHeading"></h2>
+          <p class="section-intro" data-content="upcomingIntro"></p>
+        </div>
+      </div>
+      <div id="events-featured"></div>
+      <div class="ev-grid" id="events-upcoming">
+        <div class="ev-card skeleton"><div class="ev-media"></div><div class="ev-body"><div class="sk-line lg"></div><div class="sk-line sm"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="ev-card skeleton"><div class="ev-media"></div><div class="ev-body"><div class="sk-line lg"></div><div class="sk-line sm"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="ev-card skeleton"><div class="ev-media"></div><div class="ev-body"><div class="sk-line lg"></div><div class="sk-line sm"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+      </div>
     </div>
-    <div id="events-upcoming"></div>
   </section>
 
   <!-- ════ CALENDAR ════ -->
-  <section id="calendar">
-    <div class="section-heading" data-content="calendarHeading"></div>
-    <div class="calendars-wrap" id="calendar-wrap"></div>
-    <div class="cal-color-key">
-      <span><i class="key-dot navy"></i><span data-content="keyDcef"></span></span>
-      <span><i class="key-dot green"></i><span data-content="keyDiocese"></span></span>
+  <section class="block alt" id="calendar">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-content="calendarEyebrow"></span>
+          <h2 data-content="calendarHeading"></h2>
+        </div>
+      </div>
+      <div class="cal-layout" id="calendar-wrap">
+        <div class="cal-card">
+          <div class="cal-head">
+            <div class="cal-month-title" id="cal-title" aria-live="polite"></div>
+            <div class="cal-nav">
+              <button type="button" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button type="button" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-key">
+            <span><i class="key-dot navy"></i><span data-content="keyDcef"></span></span>
+            <span><i class="key-dot green"></i><span data-content="keyDiocese"></span></span>
+          </div>
+        </div>
+        <div>
+          <div class="agenda-head">
+            <h3 id="agenda-title"></h3>
+            <button type="button" id="agenda-reset" hidden data-content="calendarShowMonth"></button>
+          </div>
+          <ul class="agenda" id="agenda"></ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ════ DIOCESE EVENTS ════ -->
-  <section id="diocese">
-    <div class="section-heading" data-content="dioceseHeading"></div>
-    <div class="section-intro">
-      <p data-content="dioceseIntro"></p>
+  <section class="block" id="diocese">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-content="dioceseEyebrow"></span>
+          <h2 data-content="dioceseHeading"></h2>
+          <p class="section-intro" data-content="dioceseIntro"></p>
+        </div>
+      </div>
+      <div class="ev-grid" id="events-diocese"></div>
     </div>
-    <div class="diocese-grid" id="events-diocese"></div>
   </section>
 
   <!-- ════ PAST EVENTS ════ -->
-  <section id="past">
-    <div class="section-heading" data-content="pastHeading"></div>
-    <div class="section-intro" id="past-intro" data-content="pastIntro">
+  <section class="block alt" id="past">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-content="pastEyebrow"></span>
+          <h2 data-content="pastHeading"></h2>
+          <p class="section-intro" data-content="pastIntro"></p>
+        </div>
+      </div>
+      <div class="past-grid" id="events-past"></div>
+      <div class="past-more" id="past-more" hidden>
+        <button type="button" class="btn btn-outline" id="past-more-btn" data-content="pastShowMore"></button>
+      </div>
     </div>
-    <div class="two-col" id="events-past"></div>
   </section>
 
   <!-- ════ SUBSCRIBE ════ -->
-  <section id="subscribe">
-    <h3 data-content="subscribeHeading"></h3>
-    <p data-content="subscribeText"></p>
-    <form class="subscribe-form" id="signup-form" onsubmit="handleSubscribe(event)">
-      <input type="text"  name="name"  data-content-placeholder="subscribeNamePlaceholder"  autocomplete="name">
-      <input type="email" name="email" data-content-placeholder="subscribeEmailPlaceholder" autocomplete="email" required>
-      <button type="submit" id="signup-btn" data-content="subscribeButton"></button>
-    </form>
-    <p id="signup-msg" style="display:none;margin-top:14px;font-family:'League Spartan',Arial,sans-serif;font-size:14px;color:#fff;"></p>
-  </section>
-
-  <!-- ════ FOOTER ════ -->
-  <footer class="footer">
-    <div class="footer-text">
-      <p data-content="footerText"></p>
+  <section class="block" id="subscribe">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <span class="eyebrow" data-content="subscribeEyebrow"></span>
+          <h2 data-content="subscribeHeading"></h2>
+          <p data-content="subscribeText"></p>
+        </div>
+        <div>
+          <form class="subscribe-form" id="signup-form" onsubmit="handleSubscribe(event)">
+            <label class="sr-only" for="signup-name">Name</label>
+            <input id="signup-name" type="text" name="name" data-content-placeholder="subscribeNamePlaceholder" autocomplete="name">
+            <label class="sr-only" for="signup-email">Email</label>
+            <input id="signup-email" type="email" name="email" data-content-placeholder="subscribeEmailPlaceholder" autocomplete="email" required>
+            <button type="submit" class="btn btn-light" id="signup-btn" data-content="subscribeButton"></button>
+          </form>
+          <p class="signup-msg" id="signup-msg" role="status"></p>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-</div><!-- /.page -->
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="footer-logo" href="#welcome"><img src="images/Logo.jpg" alt="DC Episcopal Fellowship"></a>
+      <p class="footer-text" data-content="footerText"></p>
+      <div class="social" id="footer-social"></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> DC Episcopal Fellowship</span>
+      <span data-content="footerTagline"></span>
+    </div>
+  </div>
+</footer>
 
 <script src="content.js"></script>
 <script>
@@ -709,11 +616,49 @@ function esc(str) {
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// Escape text, then turn bare URLs into links
+function linkify(str) {
+  return esc(str).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,
+    u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+}
+
+// Content lookup with a fallback (keeps older content.js files working)
+function t(key, fallback = '') {
+  return (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT[key] != null) ? SITE_CONTENT[key] : fallback;
+}
+
+const CONTENT_DEFAULTS = {
+  heroEyebrow:       'DC Episcopal Fellowship',
+  heroEventsButton:  'See Upcoming Events',
+  heroNextLabel:     'Next up',
+  upcomingEyebrow:   'Join us',
+  nextUpLabel:       'Next up',
+  calendarEyebrow:   'At a glance',
+  calendarShowMonth: 'Show whole month',
+  dioceseEyebrow:    'Around the diocese',
+  pastEyebrow:       'Memories',
+  pastShowMore:      'Show more',
+  subscribeEyebrow:  'Newsletter',
+  addToCalendar:     'Add to calendar',
+  readMore:          'Read more',
+  readLess:          'Show less',
+  footerTagline:     'Faith · Fellowship · Fun',
+};
+
 const MONTH_NAMES  = ['January','February','March','April','May','June',
                       'July','August','September','October','November','December'];
 const MONTH_SHORT  = ['Jan','Feb','Mar','Apr','May','Jun',
                       'Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAY_NAMES    = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+const ICONS = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  cal:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  mail:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+};
 
 function formatTime(date) {
   let h = date.getHours(), m = date.getMinutes();
@@ -722,12 +667,56 @@ function formatTime(date) {
   return `${h}:${String(m).padStart(2,'0')} ${ap}`;
 }
 
-function formatDateMeta(date, hasTime, location) {
-  let parts = [`${DAY_NAMES[date.getDay()]}, ${MONTH_NAMES[date.getMonth()]} ${date.getDate()}`];
-  if (hasTime) parts.push(formatTime(date));
-  if (location) parts.push(location);
-  return parts.join(' &bull; ');
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
+
+// "Saturday, May 23 · 2:00 – 6:00 p.m."
+function formatWhen(ev) {
+  const d = ev.dtstart;
+  let s = `${DAY_NAMES[d.getDay()]}, ${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
+  if (ev.hasTime) {
+    s += ` · ${formatTime(d)}`;
+    if (ev.dtend && sameDay(d, ev.dtend) && ev.dtend > d) {
+      const start = formatTime(d), end = formatTime(ev.dtend);
+      const sameAp = start.slice(-4) === end.slice(-4);
+      s = s.replace(start, (sameAp ? start.slice(0, -5) : start) + ' – ' + end);
+    }
+  }
+  return s;
+}
+
+function mapsUrl(location) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+}
+
+function icsStamp(d) {
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+function ymd(d) {
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+function googleCalUrl(ev) {
+  let dates;
+  if (ev.hasTime) {
+    const end = ev.dtend && ev.dtend > ev.dtstart ? ev.dtend : new Date(ev.dtstart.getTime() + 2 * 3600e3);
+    dates = `${icsStamp(ev.dtstart)}/${icsStamp(end)}`;
+  } else {
+    const end = ev.dtend && ev.dtend > ev.dtstart ? ev.dtend : new Date(ev.dtstart.getTime() + 864e5);
+    dates = `${ymd(ev.dtstart)}/${ymd(end)}`;
+  }
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: ev.summary || '', dates });
+  if (ev.location) p.set('location', ev.location);
+  const details = [ev.description, ev.url ? `RSVP: ${ev.url}` : ''].filter(Boolean).join('\n\n');
+  if (details) p.set('details', details.slice(0, 1500));
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
+function slugId(ev) {
+  return 'ev-' + String(ev.uid || `${ev.summary}-${+ev.dtstart}`).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+}
+
+function startOfToday() { const d = new Date(); d.setHours(0,0,0,0); return d; }
 
 /* ═══════════════════════════════════════════════
    ICS PARSER
@@ -741,25 +730,23 @@ function parseICS(text) {
   let ev = null;
 
   for (const raw of lines) {
-    // Split property name (with optional params) from value at first ':'
     const ci = raw.indexOf(':');
     if (ci === -1) continue;
     const keyFull = raw.slice(0, ci).trim();
-    const val     = raw.slice(ci + 1); // preserve value as-is
+    const val     = raw.slice(ci + 1);
 
-    // Strip parameters to get base key (e.g. DTSTART;TZID=... → DTSTART)
     const key     = keyFull.split(';')[0].toUpperCase();
-    // Collect parameters as a string for easy checking
     const params  = keyFull.includes(';') ? keyFull.slice(keyFull.indexOf(';') + 1).toUpperCase() : '';
 
     if (key === 'BEGIN' && val.trim() === 'VEVENT') { ev = {}; continue; }
-    if (key === 'END'   && val.trim() === 'VEVENT') { if (ev) events.push(ev); ev = null; continue; }
+    if (key === 'END'   && val.trim() === 'VEVENT') { if (ev && ev.dtstart) events.push(ev); ev = null; continue; }
     if (!ev) continue;
 
     const v = unescapeICS(val.trim());
 
     switch (key) {
-      case 'SUMMARY':     ev.summary     = v; break;
+      case 'UID':         ev.uid         = v; break;
+      case 'SUMMARY':     ev.summary     = v.trim(); break;
       case 'DESCRIPTION': ev.description = v; break;
       case 'LOCATION':    ev.location    = v; break;
       case 'URL':         ev.url         = v; break;
@@ -771,20 +758,19 @@ function parseICS(text) {
         ev.hasTime  = !isDateOnly;
         break;
       }
+      case 'DTEND':       ev.dtend       = parseDt(val.trim()); break;
     }
   }
-  // Post-process every event: extract description tags, auto-assign categories
   events.forEach(processEvent);
   return events;
 }
 
 function unescapeICS(s) {
-  return s.replace(/\\n/g,'\n').replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\\\/g,'\\');
+  return s.replace(/\\n/gi,'\n').replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\\\/g,'\\');
 }
 
 function parseDt(s) {
   // Format: YYYYMMDD or YYYYMMDDTHHMMSS[Z]
-  // Z suffix = UTC; no Z = local time (TZID handled by Google Calendar export)
   const y = +s.substr(0,4), mo = +s.substr(4,2)-1, d = +s.substr(6,2);
   const h = s.length > 8 ? +s.substr(9,2) : 0;
   const m = s.length > 11 ? +s.substr(11,2) : 0;
@@ -792,194 +778,274 @@ function parseDt(s) {
 }
 
 /* Extracts special tags from an event's description and auto-assigns categories.
- *
- * In your Google Calendar event description you can use:
- *   [image:filename.jpg]               → event photo (images/ prepended automatically)
+ *   [image:filename.jpg]               → event photo
  *   RSVP: https://partiful.com/e/...   → RSVP button (on its own line)
- *   #DIOCESE                           → routes to "Events Around the Diocese" section
- *
+ *   #DIOCESE                           → routes to "Events Around the Diocese"
  * All tags are stripped from the displayed description text.
- * Category defaults: future events → UPCOMING, past events → PAST.
  */
 function processEvent(ev) {
   const raw = ev.description || '';
 
-  // Extract RSVP URL from the href attribute BEFORE stripping HTML.
-  // Google converts "RSVP: https://..." into "RSVP: <a href="url">Page Title</a>",
-  // so the URL only exists in the href — not in the visible text after stripping.
   if (!ev.url) {
-    const m = raw.match(/RSVP:\s*<a[^>]+href="([^"]+)"/i)   // Google-linkified form
-               || raw.match(/RSVP:\s*(https?:\/\/[^\s<"]+)/i); // plain-text form
-    if (m) ev.url = m[1];
+    const m = raw.match(/RSVP:\s*<a[^>]+href="([^"]+)"/i)
+               || raw.match(/RSVP:\s*(https?:\/\/[^\s<"]+)/i);
+    if (m) ev.url = m[1].replace(/&amp;/g, '&');
   }
 
-  // Strip HTML tags, then decode entities
-  let desc = raw.replace(/<[^>]+>/g, '');
-  desc = desc.replace(/&quot;/g,'"').replace(/&amp;/g,'&')
+  // Convert line-ish HTML to newlines, strip remaining tags, decode entities
+  let desc = raw.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|tr|li)>/gi, '\n');
+  desc = desc.replace(/<[^>]+>/g, '');
+  desc = desc.replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&')
              .replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 
-  // Extract [image:filename] BEFORE removing RSVP line — otherwise the RSVP
-  // removal regex can eat the image tag if they appear on the same line
   if (!ev.image) {
     desc = desc.replace(/\[image:\s*"?([^"\]\n]+?)"?\s*\]/gi, (_, p) => {
-      const p2 = p.trim();
-      ev.image = resolveImage(p2);
+      ev.image = resolveImage(p.trim());
       return '';
     });
+  } else {
+    ev.image = resolveImage(ev.image);
   }
 
-  // Remove RSVP and [partiful:id] tags from displayed description
   desc = desc.replace(/RSVP:\s*[^\n]*/gi, '');
   desc = desc.replace(/\[partiful:\s*[^\]\n]+\]/gi, '');
 
-  // Extract #DIOCESE tag
   const tagCategories = [];
   desc = desc.replace(/#(DIOCESE)\b/gi, (_, c) => { tagCategories.push(c.toUpperCase()); return ''; });
 
-  ev.description = desc.replace(/\n{3,}/g, '\n\n').trim();
+  ev.description = desc.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 
-  // Auto-assign category if not set by X-IMAGE / CATEGORIES ICS property
   if (!ev.categories || !ev.categories.length) {
-    const today = new Date(); today.setHours(0,0,0,0);
     ev.categories = tagCategories.length ? tagCategories
-                  : [ev.dtstart >= today ? 'UPCOMING' : 'PAST'];
+                  : [ev.dtstart >= startOfToday() ? 'UPCOMING' : 'PAST'];
   } else if (tagCategories.includes('DIOCESE')) {
     ev.categories = ['DIOCESE'];
   }
 }
 
 /* ═══════════════════════════════════════════════
+   EVENT CARD MARKUP
+═══════════════════════════════════════════════ */
+function mediaHtml(ev, { badge = true, tag = '' } = {}) {
+  const d = ev.dtstart;
+  const badgeHtml = badge
+    ? `<div class="date-badge"><small>${MONTH_SHORT[d.getMonth()]}</small><b>${d.getDate()}</b></div>` : '';
+  const tagHtml = tag ? `<span class="tag">${tag}</span>` : '';
+  const initial = esc((ev.summary || '•').trim().charAt(0).toUpperCase());
+  if (ev.image) {
+    return `<div class="ev-media" data-initial="${initial}" style="--img:url('${esc(ev.image)}')">${badgeHtml}${tagHtml}
+      <img src="${esc(ev.image)}" alt="" loading="lazy" onerror="imgFallback(this)"></div>`;
+  }
+  return `<div class="ev-media placeholder" data-initial="${initial}">${badgeHtml}${tagHtml}</div>`;
+}
+
+function imgFallback(img) {
+  const media = img.parentElement;
+  img.remove();
+  media.style.removeProperty('--img');
+  media.classList.add('placeholder');
+}
+
+function eventCard(ev, { featured = false, diocese = false } = {}) {
+  const meta = [`<li>${ICONS.clock}<span>${esc(formatWhen(ev))}</span></li>`];
+  if (ev.location) {
+    const [place, ...rest] = ev.location.split(',');
+    const title = rest.length ? ` title="${esc(ev.location)}"` : '';
+    meta.push(`<li>${ICONS.pin}<a href="${mapsUrl(ev.location)}" target="_blank" rel="noopener"${title}>${esc(place.trim())}</a></li>`);
+  }
+  const actions = [];
+  if (ev.url) {
+    actions.push(`<a class="btn btn-primary btn-sm" href="${esc(ev.url)}" target="_blank" rel="noopener">${diocese ? t('learnMore', 'Learn more') : t('rsvpButton', 'RSVP')} ${ICONS.arrow}</a>`);
+  }
+  actions.push(`<a class="btn btn-outline btn-sm" href="${googleCalUrl(ev)}" target="_blank" rel="noopener">${ICONS.cal} ${t('addToCalendar', CONTENT_DEFAULTS.addToCalendar)}</a>`);
+
+  const desc = ev.description
+    ? `<p class="ev-desc">${linkify(ev.description)}</p><button type="button" class="read-more" hidden>${t('readMore', CONTENT_DEFAULTS.readMore)}</button>`
+    : '';
+  const label = featured ? `<span class="eyebrow next-label">${t('nextUpLabel', CONTENT_DEFAULTS.nextUpLabel)}</span>` : '';
+
+  return `<article class="ev-card${featured ? ' featured' : ''}${diocese ? ' diocese' : ''}" id="${slugId(ev)}">
+    ${mediaHtml(ev, { tag: diocese ? t('keyDiocese', 'Diocese') : '' })}
+    <div class="ev-body">
+      ${label}
+      <h3 class="ev-title">${esc(ev.summary || '')}</h3>
+      <ul class="ev-meta">${meta.join('')}</ul>
+      ${desc}
+      <div class="ev-actions">${actions.join('')}</div>
+    </div>
+  </article>`;
+}
+
+// Show "Read more" only where the description is actually clamped
+function wireReadMore(root) {
+  root.querySelectorAll('.ev-desc').forEach(p => {
+    const btn = p.nextElementSibling;
+    if (!btn || !btn.classList.contains('read-more')) return;
+    btn.hidden = p.scrollHeight <= p.clientHeight + 2;
+    btn.onclick = () => {
+      const open = p.classList.toggle('open');
+      btn.textContent = open ? t('readLess', CONTENT_DEFAULTS.readLess) : t('readMore', CONTENT_DEFAULTS.readMore);
+    };
+  });
+}
+
+/* ═══════════════════════════════════════════════
    RENDER — UPCOMING EVENTS
 ═══════════════════════════════════════════════ */
+function hasEnded(ev) {
+  if (!ev.hasTime) return false;
+  const end = ev.dtend && ev.dtend > ev.dtstart ? ev.dtend : new Date(ev.dtstart.getTime() + 2 * 3600e3);
+  return end < new Date();
+}
+
 function renderUpcoming(events) {
-  const wrap = document.getElementById('events-upcoming');
-  const today = new Date(); today.setHours(0,0,0,0);
+  const featuredWrap = document.getElementById('events-featured');
+  const wrap  = document.getElementById('events-upcoming');
+  const today = startOfToday();
 
   const upcoming = events
     .filter(e => e.dtstart >= today && e.categories.includes('UPCOMING'))
     .sort((a,b) => a.dtstart - b.dtstart);
 
+  const first = upcoming.find(e => !hasEnded(e));
+  renderHeroNext(first);
+
   if (!upcoming.length) {
-    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.upcomingEmpty}</div>`;
+    featuredWrap.innerHTML = '';
+    wrap.innerHTML = `<div class="state-msg">${t('upcomingEmpty')}</div>`;
     return;
   }
 
-  wrap.innerHTML = upcoming.map(ev => {
-    const meta = formatDateMeta(ev.dtstart, ev.hasTime, ev.location);
-    const imgCol = ev.image
-      ? `<div class="event-img"><img src="${esc(ev.image)}" alt="${esc(ev.summary)}"></div>`
-      : '';
-    const rsvp = ev.url
-      ? `<a class="btn-rsvp" href="${esc(ev.url)}" target="_blank">${SITE_CONTENT.rsvpButton}</a>`
-      : '';
-    return `
-      <div class="event-card${ev.image ? '' : ' no-img'}">
-        ${imgCol}
-        <div class="event-info">
-          <div class="event-title">${esc(ev.summary)}</div>
-          <div class="event-meta">${meta}</div>
-          <p class="event-desc">${esc(ev.description || '')}</p>
-          ${rsvp}
-        </div>
-      </div>`;
-  }).join('');
+  const rest = upcoming.filter(e => e !== first);
+  featuredWrap.innerHTML = first ? eventCard(first, { featured: true }) : '';
+  wrap.innerHTML = rest.map(ev => eventCard(ev)).join('');
+  wireReadMore(featuredWrap);
+  wireReadMore(wrap);
+}
+
+function renderHeroNext(ev) {
+  const el = document.getElementById('hero-next');
+  if (!ev) { el.hidden = true; return; }
+  const d = ev.dtstart;
+  el.href = `#${slugId(ev)}`;
+  el.innerHTML = `<div class="mini-date"><small>${MONTH_SHORT[d.getMonth()]}</small><b>${d.getDate()}</b></div>
+    <span><em>${t('heroNextLabel', CONTENT_DEFAULTS.heroNextLabel)}:</em>${esc(ev.summary)}</span>`;
+  el.hidden = false;
 }
 
 /* ═══════════════════════════════════════════════
-   RENDER — CALENDAR
+   RENDER — CALENDAR (month view + agenda)
 ═══════════════════════════════════════════════ */
+const calState = { events: [], year: 0, month: 0, selectedDay: null, initialized: false, touched: false };
+
 function renderCalendar(events) {
-  const wrap  = document.getElementById('calendar-wrap');
-  const today = new Date(); today.setHours(0,0,0,0);
+  calState.events = events
+    .filter(e => e.categories.includes('UPCOMING') || e.categories.includes('DIOCESE') || e.categories.includes('PAST'))
+    .sort((a,b) => a.dtstart - b.dtstart);
 
-  // Gather upcoming events (UPCOMING + DIOCESE) into a year-month map
-  const relevant = events.filter(e =>
-    e.dtstart >= today &&
-    e.categories && (e.categories.includes('UPCOMING') || e.categories.includes('DIOCESE'))
-  );
-
-  if (!relevant.length) {
-    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.calendarEmpty}</div>`;
-    return;
+  if (!calState.touched) {
+    // Start on the month of the next upcoming event (or this month)
+    const today = startOfToday();
+    const next  = calState.events.find(e => e.dtstart >= today);
+    const start = next ? next.dtstart : new Date();
+    calState.year  = start.getFullYear();
+    calState.month = start.getMonth();
   }
+  if (!calState.initialized) {
+    calState.initialized = true;
 
-  // Determine which months to show (up to 4), sorted chronologically
-  const monthKeys = [...new Set(
-    relevant
-      .sort((a,b) => a.dtstart - b.dtstart)
-      .map(e => `${e.dtstart.getFullYear()}-${e.dtstart.getMonth()}`)
-  )].slice(0, 4);
-
-  wrap.innerHTML = monthKeys.map(key => {
-    const [y, mo] = key.split('-').map(Number);
-    // Build day→events map for this month
-    const dayMap = new Map();
-    relevant
-      .filter(e => e.dtstart.getFullYear() === y && e.dtstart.getMonth() === mo)
-      .forEach(e => {
-        const d = e.dtstart.getDate();
-        if (!dayMap.has(d)) dayMap.set(d, []);
-        dayMap.get(d).push(e);
-      });
-    return renderMonth(y, mo, dayMap);
-  }).join('');
+    document.getElementById('cal-prev').onclick = () => shiftMonth(-1);
+    document.getElementById('cal-next').onclick = () => shiftMonth(1);
+    document.getElementById('agenda-reset').onclick = () => { calState.selectedDay = null; drawCalendar(); };
+  }
+  drawCalendar();
 }
 
-function renderMonth(year, month, dayMap) {
+function shiftMonth(delta) {
+  const d = new Date(calState.year, calState.month + delta, 1);
+  calState.year = d.getFullYear();
+  calState.month = d.getMonth();
+  calState.selectedDay = null;
+  calState.touched = true;
+  drawCalendar();
+}
+
+function drawCalendar() {
+  const { year, month, selectedDay } = calState;
+  const today = startOfToday();
+  const monthEvents = calState.events.filter(e => e.dtstart.getFullYear() === year && e.dtstart.getMonth() === month);
+  const dayMap = new Map();
+  monthEvents.forEach(e => {
+    const d = e.dtstart.getDate();
+    if (!dayMap.has(d)) dayMap.set(d, []);
+    dayMap.get(d).push(e);
+  });
+
+  document.getElementById('cal-title').textContent = `${MONTH_NAMES[month]} ${year}`;
+
   const firstDay    = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const today       = new Date();
-  const isNow       = today.getFullYear() === year && today.getMonth() === month;
-
   let grid = '';
-  // Day-name headers
-  for (const n of ['Su','Mo','Tu','We','Th','Fr','Sa'])
-    grid += `<div class="cal-day-name">${n}</div>`;
-  // Empty leading cells
-  for (let i = 0; i < firstDay; i++)
-    grid += `<div class="cal-day"></div>`;
-  // Day cells
+  for (const n of ['Su','Mo','Tu','We','Th','Fr','Sa']) grid += `<div class="cal-day-name">${n}</div>`;
+  for (let i = 0; i < firstDay; i++) grid += `<div class="cal-day"></div>`;
   for (let d = 1; d <= daysInMonth; d++) {
-    const isToday   = isNow && today.getDate() === d;
-    const evs       = dayMap.get(d) || [];
-    const hasEv     = evs.length > 0;
-    const title     = evs.map(e => e.summary).join(', ');
-    const isDiocese = hasEv && evs.every(e => e.categories.includes('DIOCESE'));
+    const date  = new Date(year, month, d);
+    const evs   = dayMap.get(d) || [];
     let cls = 'cal-day';
-    if (isToday)   cls += ' today';
-    if (hasEv)     cls += ' has-event';
-    if (isDiocese) cls += ' diocese';
-    grid += `<div class="${cls}"${title ? ` title="${esc(title)}"` : ''}>${d}</div>`;
+    if (sameDay(date, today)) cls += ' today';
+    if (evs.length) {
+      if (evs.every(e => e.categories.includes('DIOCESE'))) cls += ' diocese';
+      if (date < today) cls += ' past';
+      if (selectedDay === d) cls += ' selected';
+      const label = `${MONTH_NAMES[month]} ${d}: ${evs.map(e => e.summary).join(', ')}`;
+      grid += `<button type="button" class="${cls}" data-day="${d}" title="${esc(label)}" aria-label="${esc(label)}">${d}</button>`;
+    } else {
+      if (date < today) cls += ' muted';
+      grid += `<div class="${cls}">${d}</div>`;
+    }
   }
-  // Trailing empty cells to fill last row
-  const total = firstDay + daysInMonth;
-  const remainder = total % 7 === 0 ? 0 : 7 - (total % 7);
-  for (let i = 0; i < remainder; i++)
-    grid += `<div class="cal-day"></div>`;
+  const gridEl = document.getElementById('cal-grid');
+  gridEl.innerHTML = grid;
+  gridEl.querySelectorAll('button[data-day]').forEach(b => {
+    b.onclick = () => {
+      const d = +b.dataset.day;
+      calState.selectedDay = calState.selectedDay === d ? null : d;
+      calState.touched = true;
+      drawCalendar();
+      gridEl.querySelector(`button[data-day="${d}"]`)?.focus();
+    };
+  });
 
-  // Legend
-  let legend = '';
-  if (dayMap.size > 0) {
-    const sorted = [...dayMap.entries()].sort((a,b) => a[0]-b[0]);
-    legend = `<div class="cal-legend">` + sorted.flatMap(([day, evs]) =>
-      evs.map(ev => {
-        const timeStr = ev.hasTime ? formatTime(ev.dtstart) : '';
-        const loc     = ev.location ? ev.location.split(',')[0] : '';
-        const detail  = [timeStr, loc].filter(Boolean).join(', ');
-        const dotClass = ev.categories.includes('DIOCESE') ? 'cal-legend-dot diocese' : 'cal-legend-dot';
-        return `<div class="cal-legend-item">
-          <div class="${dotClass}">${day}</div>
-          <span><strong>${MONTH_SHORT[month]} ${day}</strong> — ${esc(ev.summary)}${detail ? ', ' + esc(detail) : ''}</span>
-        </div>`;
-      })
-    ).join('') + `</div>`;
+  // Agenda
+  const list = selectedDay ? (dayMap.get(selectedDay) || []) : monthEvents;
+  document.getElementById('agenda-title').textContent = selectedDay
+    ? `${MONTH_NAMES[month]} ${selectedDay}`
+    : `${MONTH_NAMES[month]} ${year}`;
+  document.getElementById('agenda-reset').hidden = !selectedDay;
+
+  const agenda = document.getElementById('agenda');
+  if (!list.length) {
+    agenda.innerHTML = `<li class="agenda-empty">${esc(t('calendarEmpty', 'No events this month.'))}</li>`;
+    return;
   }
-
-  return `<div class="cal-month">
-    <div class="cal-month-title">${MONTH_NAMES[month]} ${year}</div>
-    <div class="cal-grid">${grid}</div>
-    ${legend}
-  </div>`;
+  agenda.innerHTML = list.map(ev => {
+    const d = ev.dtstart;
+    const isPast = d < today;
+    const isDiocese = ev.categories.includes('DIOCESE');
+    const sub = [ev.hasTime ? formatTime(d) : '', ev.location ? ev.location.split(',')[0] : ''].filter(Boolean).join(' · ');
+    const cls = `agenda-item${isPast ? ' is-past' : ''}${isDiocese ? ' diocese' : ''}`;
+    const inner = `<div class="agenda-date"><small>${DAY_NAMES[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div>
+      <div><div class="agenda-title">${esc(ev.summary)}</div>${sub ? `<div class="agenda-sub">${esc(sub)}</div>` : ''}</div>`;
+    return isPast
+      ? `<li><div class="${cls}">${inner}</div></li>`
+      : `<li><a class="${cls}" href="#${slugId(ev)}" data-target="${slugId(ev)}">${inner}</a></li>`;
+  }).join('');
+  agenda.querySelectorAll('a[data-target]').forEach(a => {
+    a.onclick = () => {
+      const card = document.getElementById(a.dataset.target);
+      if (card) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+    };
+  });
 }
 
 /* ═══════════════════════════════════════════════
@@ -987,63 +1053,59 @@ function renderMonth(year, month, dayMap) {
 ═══════════════════════════════════════════════ */
 function renderDiocese(events) {
   const wrap  = document.getElementById('events-diocese');
-  const today = new Date(); today.setHours(0,0,0,0);
+  const today = startOfToday();
 
   const diocese = events
     .filter(e => e.categories.includes('DIOCESE') && e.dtstart >= today)
     .sort((a,b) => a.dtstart - b.dtstart);
 
   if (!diocese.length) {
-    wrap.innerHTML = `<div class="state-msg" style="grid-column:1/-1">${SITE_CONTENT.dioceseEmpty}</div>`;
+    wrap.innerHTML = `<div class="state-msg">${t('dioceseEmpty')}</div>`;
     return;
   }
-
-  wrap.innerHTML = diocese.map(ev => {
-    const meta = formatDateMeta(ev.dtstart, ev.hasTime, ev.location);
-    const img  = ev.image
-      ? `<img src="${esc(ev.image)}" alt="${esc(ev.summary)}">`
-      : '';
-    const link = ev.url
-      ? `<a href="${esc(ev.url)}" target="_blank">${SITE_CONTENT.learnMore}</a>`
-      : '';
-    return `<div class="diocese-card">
-      ${img}
-      <div class="event-title">${esc(ev.summary)}</div>
-      <div class="event-meta">${meta}</div>
-      <p class="card-body">${esc(ev.description || '')}${link ? ' ' + link : ''}</p>
-    </div>`;
-  }).join('');
+  wrap.innerHTML = diocese.map(ev => eventCard(ev, { diocese: true })).join('');
+  wireReadMore(wrap);
 }
 
 /* ═══════════════════════════════════════════════
    RENDER — PAST EVENTS
 ═══════════════════════════════════════════════ */
+const PAST_PAGE = 8;
+
 function renderPast(events) {
-  const wrap  = document.getElementById('events-past');
-  const today = new Date(); today.setHours(0,0,0,0);
+  const wrap = document.getElementById('events-past');
+  const more = document.getElementById('past-more');
 
   const past = events
     .filter(e => e.categories.includes('PAST'))
-    .sort((a,b) => b.dtstart - a.dtstart);  // newest first
+    .sort((a,b) => b.dtstart - a.dtstart);
 
   if (!past.length) {
-    wrap.innerHTML = `<div class="state-msg">${SITE_CONTENT.pastEmpty}</div>`;
+    wrap.innerHTML = `<div class="state-msg">${t('pastEmpty')}</div>`;
+    more.hidden = true;
     return;
   }
 
-  wrap.innerHTML = past.map(ev => {
-    const label = `${MONTH_NAMES[ev.dtstart.getMonth()]} ${ev.dtstart.getFullYear()}` +
-                  (ev.location ? ` — ${ev.location.split(',')[0]}` : '');
-    const img   = ev.image
-      ? `<img src="${esc(ev.image)}" alt="${esc(ev.summary)}">`
-      : '';
-    return `<div class="card">
-      ${img}
-      <div class="card-date">${esc(label)}</div>
-      <div class="event-title" style="font-size:15px;margin-bottom:8px;">${esc(ev.summary)}</div>
-      <p class="card-body">${esc(ev.description || '')}</p>
-    </div>`;
+  wrap.innerHTML = past.map((ev, i) => {
+    const d = ev.dtstart;
+    const label = `${MONTH_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` +
+                  (ev.location ? ` · ${ev.location.split(',')[0]}` : '');
+    return `<article class="past-card"${i >= PAST_PAGE ? ' hidden' : ''}>
+      ${mediaHtml(ev, { badge: false })}
+      <div class="ev-body">
+        <div class="past-date">${esc(label)}</div>
+        <h3 class="ev-title">${esc(ev.summary || '')}</h3>
+        ${ev.description ? `<p class="ev-desc">${linkify(ev.description)}</p><button type="button" class="read-more" hidden>${t('readMore', CONTENT_DEFAULTS.readMore)}</button>` : ''}
+      </div>
+    </article>`;
   }).join('');
+
+  wireReadMore(wrap);
+  more.hidden = past.length <= PAST_PAGE;
+  document.getElementById('past-more-btn').onclick = () => {
+    wrap.querySelectorAll('.past-card[hidden]').forEach(c => { c.hidden = false; wireReadMore(c); });
+    more.hidden = true;
+  };
 }
 
 /* ═══════════════════════════════════════════════
@@ -1062,14 +1124,11 @@ const GCAL_CALENDAR_ID = 'dcepiscopalfellowship%40gmail.com';
 let   GCAL_ICS_URL     = `https://calendar.google.com/calendar/ical/${GCAL_CALENDAR_ID}/public/basic.ics`;
 
 // Paste the Google Drive file ID of your config.json here (one-time setup).
-// Get it from: Drive → share file → copy link → the string between /d/ and /view
 const CONFIG_FILE_ID = '';
 
 // Cloudflare R2 public bucket for event and hero images
 const R2_BASE_URL = 'https://images.dcepiscopalfellowship.org';
 
-// Resolve a bare filename (e.g. "Allsouls.png") to its R2 URL.
-// Full URLs (http/https) are returned unchanged.
 function resolveImage(filename) {
   if (!filename) return filename;
   if (/^https?:\/\//i.test(filename)) return filename;
@@ -1083,21 +1142,6 @@ const CORS_PROXIES = [
   url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
 ];
 
-/* ═══════════════════════════════════════════════
-   REMOTE CONFIG  (config.json hosted on Google Drive)
-
-   Supported fields:
-   {
-     "heroImages":   ["https://drive.google.com/uc?export=view&id=...", ...],
-     "heroInterval": 6000,
-     "calendarId":   "your-calendar@gmail.com",
-     "colors": {
-       "navy": "#00277d", "blue": "#1a62ff",
-       "cream": "#faf3eb", "sand": "#e9ddcd",
-       "brown": "#47342b", "diocese": "#5a8a5a"
-     }
-   }
-═══════════════════════════════════════════════ */
 async function loadConfig() {
   if (!CONFIG_FILE_ID) return {};
   try {
@@ -1110,12 +1154,10 @@ async function loadConfig() {
 }
 
 function applyConfig(cfg) {
-  // Apply colour overrides to CSS custom properties
   if (cfg.colors) {
     const root = document.documentElement.style;
     Object.entries(cfg.colors).forEach(([k, v]) => root.setProperty(`--${k}`, v));
   }
-  // Override calendar URL if a different ID is provided
   if (cfg.calendarId) {
     GCAL_ICS_URL = `https://calendar.google.com/calendar/ical/${encodeURIComponent(cfg.calendarId)}/public/basic.ics`;
   }
@@ -1123,8 +1165,7 @@ function applyConfig(cfg) {
 
 /* ═══════════════════════════════════════════════
    LOAD EVENTS
-   Fetches Google Calendar ICS via CORS proxy.
-   Falls back to local events.ics if unreachable.
+   Renders cached ICS immediately, then refreshes from the live calendar.
 ═══════════════════════════════════════════════ */
 function renderAll(events) {
   renderUpcoming(events);
@@ -1136,7 +1177,6 @@ function renderAll(events) {
 const ICS_CACHE_KEY = 'edow_ics_cache';
 
 async function loadEvents() {
-  // ── Step 1: Render whatever we have cached (localStorage → events.ics) ──
   let renderedText = null;
 
   const stored = localStorage.getItem(ICS_CACHE_KEY);
@@ -1158,16 +1198,13 @@ async function loadEvents() {
     }
   }
 
-  // ── Step 2: Fetch live ICS in the background ──
   for (const proxy of CORS_PROXIES) {
     try {
       const res = await fetch(proxy(GCAL_ICS_URL), { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const liveText = await res.text();
       if (!liveText.includes('BEGIN:VCALENDAR')) throw new Error('Invalid ICS response');
-      if (liveText !== renderedText) {
-        renderAll(parseICS(liveText));
-      }
+      if (liveText !== renderedText) renderAll(parseICS(liveText));
       localStorage.setItem(ICS_CACHE_KEY, liveText);
       return;
     } catch (err) {
@@ -1175,58 +1212,63 @@ async function loadEvents() {
     }
   }
 
-  // ── If nothing worked at all, show error ──
-  if (!renderedText) {
-    showError(SITE_CONTENT.loadError);
-  }
+  if (!renderedText) showError(t('loadError'));
 }
 
 function showError(msg) {
   const html = `<div class="state-msg">${msg}</div>`;
-  ['events-upcoming','calendar-wrap','events-diocese','events-past']
+  document.getElementById('events-featured').innerHTML = '';
+  ['events-upcoming','events-diocese','events-past']
     .forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+  document.getElementById('agenda').innerHTML = `<li class="agenda-empty">${msg}</li>`;
 }
 
 /* ═══════════════════════════════════════════════
    HERO SLIDESHOW
-   Priority: config.heroImages → hero-images/manifest.json → fallback image
+   Priority: config.heroImages → R2 hero/ folder → hero-images/manifest.json
 ═══════════════════════════════════════════════ */
 async function initHero(cfg = {}) {
   const hero = document.getElementById('hero');
   const dots = document.getElementById('hero-dots');
 
-  let srcs     = ['images/242e9a9fc21b5f936f40236a56e20ac2.jpg'];
-  let interval = 6000;
-
-  interval = cfg.heroInterval || 6000;
+  let srcs     = ['hero-images/fellowship-volunteers.jpg'];
+  let interval = cfg.heroInterval || 6000;
 
   if (cfg.heroImages && cfg.heroImages.length) {
-    // Use images from remote config
     srcs = cfg.heroImages;
   } else {
-    // Fetch hero/ folder from R2
+    let found = false;
     try {
       const res  = await fetch('/.netlify/functions/r2-presign?action=list&prefix=hero/');
       if (res.ok) {
         const data = await res.json();
         const imgs = (data.images || []).filter(p => /\.(jpe?g|png|webp|gif)$/i.test(p.key));
-        if (imgs.length) srcs = imgs.map(p => p.url);
+        if (imgs.length) { srcs = imgs.map(p => p.url); found = true; }
       }
-    } catch (e) { /* use fallback */ }
+    } catch (e) { /* fall through */ }
+    if (!found) {
+      try {
+        const res = await fetch('hero-images/manifest.json');
+        if (res.ok) {
+          const m = await res.json();
+          if (m.images && m.images.length) srcs = m.images.map(f => /^https?:/i.test(f) ? f : `hero-images/${f}`);
+          if (m.interval && !cfg.heroInterval) interval = m.interval;
+        }
+      } catch (e) { /* use fallback */ }
+    }
   }
 
-  // Build slides
   const slides = srcs.map((src, i) => {
     const div = document.createElement('div');
-    div.className = 'hero-slide' + (i === 0 ? ' active' : '');
+    div.className = 'hero-slide';
     div.style.backgroundImage = `url('${src}')`;
-    hero.insertBefore(div, hero.firstChild);
+    hero.appendChild(div);
     return div;
   });
+  requestAnimationFrame(() => slides[0] && slides[0].classList.add('active'));
 
   if (slides.length <= 1) return;
 
-  // Build dots
   let current = 0;
   slides.forEach((_, i) => {
     const btn = document.createElement('button');
@@ -1248,6 +1290,46 @@ async function initHero(cfg = {}) {
 }
 
 /* ═══════════════════════════════════════════════
+   NAV — mobile menu, social links, active section
+═══════════════════════════════════════════════ */
+function initNav() {
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('nav-toggle');
+  toggle.onclick = () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  };
+  document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const links = [];
+  if (typeof INSTAGRAM_URL !== 'undefined' && INSTAGRAM_URL)
+    links.push(`<a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICONS.instagram}</a>`);
+  if (typeof PARTIFUL_URL !== 'undefined' && PARTIFUL_URL)
+    links.push(`<a href="${PARTIFUL_URL}" target="_blank" rel="noopener" aria-label="Partiful" title="Partiful"><img src="images/icon-partiful.png" alt=""></a>`);
+  if (typeof CONTACT_EMAIL !== 'undefined' && CONTACT_EMAIL)
+    links.push(`<a href="mailto:${CONTACT_EMAIL}" aria-label="Email us" title="Email us">${ICONS.mail}</a>`);
+  document.getElementById('nav-social').innerHTML = links.join('');
+  document.getElementById('footer-social').innerHTML = links.join('');
+
+  // Highlight the nav link for the section in view
+  if ('IntersectionObserver' in window) {
+    const map = new Map([...document.querySelectorAll('#nav-links a')].map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        map.forEach(a => a.classList.remove('active'));
+        const a = map.get(en.target.id);
+        if (a) a.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+}
+
+/* ═══════════════════════════════════════════════
    SUBSCRIBE FORM
 ═══════════════════════════════════════════════ */
 async function handleSubscribe(e) {
@@ -1258,22 +1340,21 @@ async function handleSubscribe(e) {
   const email = form.querySelector('input[type="email"]').value;
   const name  = (form.querySelector('input[type="text"]').value || '').trim();
 
-  btn.textContent = SITE_CONTENT.subscribeSending;
+  btn.textContent = t('subscribeSending', 'Sending…');
   btn.disabled = true;
 
   if (SIGNUP_ENDPOINT) {
-    // Google Apps Script requires no-cors + FormData — we can't read the response,
+    // Google Apps Script requires no-cors — we can't read the response,
     // so we show success optimistically after the request is sent.
     const body = new URLSearchParams({ email, name });
     fetch(SIGNUP_ENDPOINT, { method: 'POST', mode: 'no-cors', body });
     form.style.display = 'none';
-    msg.textContent = name ? SITE_CONTENT.subscribeThanksNamed.replace('{name}', name) : SITE_CONTENT.subscribeThanks;
+    msg.textContent = name ? t('subscribeThanksNamed').replace('{name}', name) : t('subscribeThanks');
     msg.style.display = 'block';
   } else {
-    // Fallback: mailto until endpoint is configured
     window.location.href =
-      `mailto:dcepiscopalfellowship@gmail.com?subject=Newsletter%20Subscribe&body=Please%20add%20${encodeURIComponent(email)}%20to%20the%20mailing%20list.`;
-    btn.textContent = SITE_CONTENT.subscribeRequestSent;
+      `mailto:${CONTACT_EMAIL}?subject=Newsletter%20Subscribe&body=Please%20add%20${encodeURIComponent(email)}%20to%20the%20mailing%20list.`;
+    btn.textContent = t('subscribeRequestSent');
   }
 }
 
@@ -1281,7 +1362,10 @@ async function handleSubscribe(e) {
    INIT
 ═══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', async () => {
+  Object.entries(CONTENT_DEFAULTS).forEach(([k, v]) => { if (SITE_CONTENT[k] == null) SITE_CONTENT[k] = v; });
   applySiteContent();
+  document.getElementById('year').textContent = new Date().getFullYear();
+  initNav();
   const cfg = await loadConfig();
   applyConfig(cfg);
   initHero(cfg);
